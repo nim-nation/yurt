@@ -1,0 +1,3 @@
+nimcache/
+*.out
+.DS_Store

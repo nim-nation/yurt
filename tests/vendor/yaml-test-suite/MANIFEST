@@ -1,0 +1,11 @@
+# Official yaml-test-suite fixtures (data-2022-01-17, MIT).
+# Format: <valid|invalid> <test id>.
+# Parse/no-parse gate only; the declared subset is documented in docs/conformance.md.
+valid 229Q
+valid 54T7
+valid 5BVJ
+valid 5KJE
+valid 5NYZ
+valid 52DL
+invalid 236B
+invalid 4HVU
