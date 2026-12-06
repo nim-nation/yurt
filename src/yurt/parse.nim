@@ -517,6 +517,10 @@ proc parseFlowMapInner(p: var Parser; s: string; i: var int;
     if key.len == 0:
       fail(p, yeParse, "empty key in flow mapping", line, col)
       return
+    if key[0] == '&' or key[0] == '*' or key[0] == '!':
+      fail(p, yeSemantic, "node properties in flow mapping keys are not supported",
+           line, col)
+      return
     skipFlowSpaces(s, i)
     if i >= s.len or s[i] != ':':
       fail(p, yeParse, "expected ':' in flow mapping", line, col)
@@ -592,6 +596,10 @@ proc parseFlowValue(p: var Parser; s: string; i: var int;
     return parseFlowMap(p, s, i, line, col)
   if s[i] == '\'' or s[i] == '"':
     return parseQuotedAt(p, s, i, line, col)
+  if s[i] == '!' or s[i] == '&':
+    fail(p, yeSemantic, "node properties in flow collections are not supported",
+         line, col)
+    return nil
   if s[i] == '*':
     inc i
     var name = ""
@@ -725,9 +733,17 @@ proc parseInlineNode(p: var Parser; text: string; line, col: int;
     if anchored == nil:
       fail(p, yeSemantic, "unknown alias: " & name, line, col)
       return nil
+    if tag.len > 0:
+      fail(p, yeSemantic, "tags on aliases are not supported", line, col)
+      return nil
     node = cloneNode(p, anchored, 0)
   elif s[0] == '|' or s[0] == '>':
-    node = parseBlockScalar(p, s, line, parentIndent)
+    let blockNode = parseBlockScalar(p, s, line, parentIndent)
+    if hasErr(p): return nil
+    if tag.len > 0:
+      node = resolvePlain(p, blockNode.s, tag, line, col)
+    else:
+      node = blockNode
   elif s[0] == '[':
     var i = 0
     node = parseFlowSeq(p, s, i, line, col)
@@ -753,6 +769,10 @@ proc parseInlineNode(p: var Parser; text: string; line, col: int;
   else:
     node = resolvePlain(p, s, tag, line, col)
   if hasErr(p): return nil
+  if node == nil: return nil
+  if tag.len > 0 and tag != "!" and (node.kind == nkMap or node.kind == nkSeq):
+    fail(p, yeSemantic, "tags on collections are not supported", line, col)
+    return nil
   if anchor.len > 0:
     p.anchors[anchor] = node
   node
@@ -841,6 +861,10 @@ proc parseKey(p: var Parser; text: string; line, col: int): string =
   let s = trimLeft(trimRight(text))
   if s.len == 0:
     fail(p, yeParse, "empty mapping key", line, col)
+    return
+  if s[0] == '&' or s[0] == '*' or s[0] == '!':
+    fail(p, yeSemantic, "anchors and tags on mapping keys are not supported",
+         line, col)
     return
   var keyNode: Node
   if s[0] == '\'' or s[0] == '"':

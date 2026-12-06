@@ -114,6 +114,29 @@ mustFail("a: !!unknown x\n", "unknown tag")
 mustFail("a: [1, 2\n", "unclosed flow")
 mustFail("a:\n\tb: 1\n", "tab indentation")
 
+# Tags and anchors in the subset.
+let taggedBlock = mustParse("text: !!str |\n  hello\n")
+check taggedBlock{"text"}.getStr == "hello\n", "tagged block"
+mustFail("!!str [a]\n", "tag on collection")
+mustFail("! a: 1\n", "tag on key")
+mustFail("&k key: value\n", "anchor on key")
+mustFail("[!!str a]\n", "tag in flow")
+
+# BOM and CRLF.
+var bom = ""
+bom.add char(0xEF)
+bom.add char(0xBB)
+bom.add char(0xBF)
+bom.add "a: 1\n"
+case parseYaml(bom)
+of Ok(doc):
+  check doc{"a"}.getInt == 1, "BOM"
+of Err(e):
+  echo "BOM failed: ", $e
+  quit 1
+let crlf = mustParse("a: 1\r\nb: 2\r\n")
+check crlf{"b"}.getInt == 2, "CRLF"
+
 # ── Limits ──────────────────────────────────────────────────────────────────
 
 proc mustFailLimits(text, what: string; opts: YurtOptions) =

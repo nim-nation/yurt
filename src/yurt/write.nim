@@ -121,7 +121,12 @@ proc addKey(key: string; dest: var string) =
   if isPlainSafe(key):
     dest.add key
   else:
-    addSingleQuoted(key, dest)
+    var safeSingle = true
+    for c in key:
+      if c == '\n' or c == '\r' or int(uint8(c)) < 0x20 or int(uint8(c)) == 0x7F:
+        safeSingle = false
+    if safeSingle: addSingleQuoted(key, dest)
+    else: addDoubleQuoted(key, dest)
 
 proc isMultilineString(n: ValueNode): bool =
   kind(n) == vkString and (n.getStr.contains('\n') or n.getStr.contains('\r'))

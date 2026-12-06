@@ -15,8 +15,9 @@ conformance gate is:
 [yaml-test-suite](https://github.com/yaml/yaml-test-suite)
 (`data-2022-01-17`, MIT): sequence-of-mappings, flow mapping, block scalar
 indicators, flow sequences, a separated comment, a non-specific tag, and two
-invalid documents. The runner checks parse/no-parse only; comparing against
-`in.json` is the next step.
+invalid documents. The runner checks valid/invalid acceptance and compares the valid documents
+against each test's `in.json` where one exists. The remaining gate is wider
+coverage, not the comparison mechanism.
 
 ## Extending the subset
 

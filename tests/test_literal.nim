@@ -93,6 +93,30 @@ of Err(e):
   echo "parse failed: ", $e
   quit 1
 
+# Timestamps and bytes keep their type through the writer.
+let wb = initValueBuilder()
+wb.objectStart()
+field(wb, "when"):
+  wb.putDateTime(dtOffset, "2026-12-05T12:00:00Z")
+field(wb, "blob"):
+  wb.putBytes("AA==")
+wb.objectEnd()
+let wdoc = wb.finish()
+case renderYaml(wdoc)
+of Ok(text):
+  case parseYaml(text)
+  of Ok(back):
+    check back{"when"}.kind == vkDateTime, "yaml timestamp"
+    check back{"when"}.getDateTime == "2026-12-05T12:00:00Z", "yaml timestamp text"
+    check back{"blob"}.kind == vkBytes, "yaml bytes"
+    check back{"blob"}.getBytes == "AA==", "yaml bytes text"
+  of Err(e):
+    echo "writer reparse failed: ", $e, "\n", text
+    quit 1
+of Err(e):
+  echo "writer render failed: ", $e
+  quit 1
+
 echo "yurt literal/codec ok"
 
 # ── deriveYaml ──────────────────────────────────────────────────────────────

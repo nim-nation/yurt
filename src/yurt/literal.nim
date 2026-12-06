@@ -6,8 +6,10 @@
 ## safe because the text is fixed. `yamlFile` embeds one document.
 
 import lattice
+import yurt/parse
 
 export lattice
+export parse
 
 template yaml*(s: static string): ValueNode {.plugin: "deps/yurtplugin".}
 

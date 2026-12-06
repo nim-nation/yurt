@@ -133,3 +133,12 @@ NIMONY=~/Development/projects/nimony-src/bin/nimony ./ci/check.sh
 `tests/test_literal.nim` covers the NIF plugin, typed codec and writer
 round-trip; `tests/test_conformance.nim` runs the vendored yaml-test-suite
 subset described in [docs/conformance.md](docs/conformance.md).
+## Guides and example
+
+- [Roadmap](docs/roadmap.md): planned work and deliberate non-goals.
+
+- [Design](docs/design.md): line/flow parsing, anchors, writer and plugin.
+- [Guide](docs/guide.md): the recommended config pattern and the subset rules.
+- [Conformance](docs/conformance.md): the vendored yaml-test-suite subset and how to extend it.
+
+`examples/load_config.nim` loads `examples/config.yaml` with `deriveYaml`.

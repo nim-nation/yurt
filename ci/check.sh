@@ -10,3 +10,5 @@ if grep -RnE '^[[:space:]]*(import|from)[[:space:]].*(tome|jot|stratus|siphon|ve
 fi
 
 "$root/run-tests.sh"
+
+"$root/examples/run-all.sh"
