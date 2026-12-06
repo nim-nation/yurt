@@ -24,4 +24,4 @@
 - Writer is block style and data-first; no comments/anchors/layout.
 - Plugin limits: 256 KiB / 128 levels. `yaml`/`yamlFile` expand to builder
   calls; `yamlDocs` is validated at compile time and parsed at runtime.
-- Run `NIMONY=~/Development/projects/nimony-src/bin/nimony ./ci/check.sh`.
+- Run `./ci/check.sh`.

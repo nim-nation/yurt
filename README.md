@@ -126,7 +126,7 @@ anchors or the original layout.
 
 ```sh
 cd yurt
-NIMONY=~/Development/projects/nimony-src/bin/nimony ./ci/check.sh
+./ci/check.sh
 ```
 
 `tests/test_parse.nim` covers the subset, the error cases and security limits;
