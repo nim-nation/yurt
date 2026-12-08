@@ -9,6 +9,6 @@ if grep -RnE '^[[:space:]]*(import|from)[[:space:]].*(tome|jot|stratus|siphon|ve
   exit 1
 fi
 
-"$root/run-tests.sh"
+# Tests live in run-tests.sh, a separate CI job (test stage).
 
 "$root/examples/run-all.sh"

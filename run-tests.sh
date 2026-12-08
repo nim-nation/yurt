@@ -7,3 +7,4 @@ for t in tests/test_*.nim; do
   echo "== $t"
   "$nimony" c -r "$t"
 done
+"$root/examples/run-all.sh"

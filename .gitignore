@@ -1,3 +1,4 @@
 nimcache/
 *.out
 .DS_Store
+deps/
