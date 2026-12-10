@@ -6,6 +6,10 @@ author        = "nim-nation"
 description   = "Pragmatic YAML 1.2 parser, writer and typed codec for Nimony"
 license       = "MIT"
 srcDir        = "src"
+compiler      = "nimony"
 
 requires "nim >= 0.6.5"
 requires "https://github.com/nim-nation/lattice#v0.1.1"
+
+task check, "static checks", "sh ci/check.sh"
+task test, "test suite", "sh run-tests.sh"
